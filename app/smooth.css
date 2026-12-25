@@ -1,0 +1,250 @@
+/* 3D Teardown Lab - additive UI polish (loaded after each page's styles.css) */
+
+.chip, .mbtn, .step, .mod, .dt-x, .tp, .tab,
+.hint span, .pfoot, .stat, .detail, .labels .lb,
+.leaders line, .leaders circle, .hud, .live {
+  transition: color .22s ease, background-color .22s ease, border-color .22s ease,
+              box-shadow .22s ease, opacity .28s ease, transform .22s cubic-bezier(.2, .9, .3, 1);
+}
+
+.chip:active, .mbtn:active, .step:active, .tp:active, .dt-x:active {
+  transform: translateY(1px) scale(.97);
+  transition-duration: .09s;
+}
+.mod:active { transform: translateX(2px) scale(.995); transition-duration: .1s; }
+
+.chip:hover, .mbtn:hover { box-shadow: 0 0 0 1px rgba(67, 226, 255, .10) inset; }
+
+/* Hover/selection feedback gets a soft easing rather than a hard swap. */
+.mod { transition: background-color .26s ease, border-color .26s ease,
+                  color .26s ease, transform .18s ease, opacity .26s ease; }
+.chip i, .mbtn i { transition: opacity .26s ease, background-color .26s ease, transform .26s ease; }
+.chip.on i { transform: scale(1.18); }
+
+/* Detail panel + leader lines: no more instant pop-in. */
+.detail { transition: opacity .3s ease, transform .34s cubic-bezier(.2, .9, .25, 1); }
+.leaders line, .leaders circle { transition: opacity .34s ease; }
+.labels .lb { transition: opacity .34s ease, transform .34s cubic-bezier(.2, .9, .25, 1); }
+.labels .lbl {
+  padding: 2px 6px 2px 3px; border-radius: 4px; border: 1px solid transparent;
+  transition: opacity .3s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.labels .lbl.show { pointer-events: auto; cursor: pointer; }
+.labels .lbl.show:hover { color: #fff; background: rgba(10, 18, 26, .74); border-color: rgba(216, 169, 110, .48); }
+
+/* Range slider: smooth thumb and fill. */
+input[type="range"] { transition: opacity .2s ease; }
+input[type="range"]::-webkit-slider-thumb {
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.22); }
+
+/* Car / mode switching: a short veil hides the synchronous geometry rebuild. */
+#stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: #05070a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  will-change: opacity;
+}
+body.lab-switching #stage::after { opacity: .52; }
+
+/* Thin, quiet scrollbars in the parts list. */
+.list::-webkit-scrollbar { width: 6px; }
+.list::-webkit-scrollbar-track { background: transparent; }
+.list::-webkit-scrollbar-thumb {
+  background: rgba(130, 160, 185, .22);
+  border-radius: 3px;
+}
+.list::-webkit-scrollbar-thumb:hover { background: rgba(130, 160, 185, .4); }
+
+canvas { outline: none; }
+
+/* Acceleration surge: the HUD reacts to the pull, not just the number. */
+.gspd b { transition: transform .26s ease, text-shadow .26s ease, color .26s ease; }
+body.accel .gspd b {
+  transform: scale(1.07);
+  color: #ffe6c4;
+  text-shadow: 0 0 20px rgba(216, 169, 110, .55);
+}
+body.accel .ggcap b { color: #ffd9a8; transition: color .26s ease; }
+
+/* LAB-DRIVE v1: cockpit / first-person overlay. Lives inside .tui so it only
+   shows in track mode; the wheel follows --wheel which the physics sets. */
+.cockpit { position: absolute; inset: 0; z-index: 16; pointer-events: none; display: none; }
+body.cockpit-view .cockpit { display: block; }
+.cp-vig { position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 46%, transparent 40%, rgba(3, 6, 10, .58) 100%); }
+.cp-roof { position: absolute; left: 0; right: 0; top: 0; height: 7%;
+  background: linear-gradient(180deg, rgba(6, 9, 13, .96), transparent); }
+.cp-pillar { position: absolute; top: 0; bottom: 0; width: 6.5%;
+  background: linear-gradient(90deg, rgba(6, 9, 13, .94), rgba(8, 12, 17, .25) 70%, transparent); }
+.cp-pillar.cp-l { left: 0; transform: skewX(-7deg); transform-origin: top left; }
+.cp-pillar.cp-r { right: 0; transform: scaleX(-1) skewX(-7deg); transform-origin: top right; }
+.cp-dash { position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
+  background: linear-gradient(0deg, rgba(5, 8, 12, .96), rgba(8, 12, 17, .62) 55%, transparent);
+  border-top: 1px solid rgba(216, 169, 110, .14); }
+.cp-wheel { position: absolute; left: 50%; bottom: 32px;
+  width: min(30vw, 350px); height: auto; opacity: .96;
+  transform: translateX(-50%) rotate(var(--wheel, 0rad));
+  filter: drop-shadow(0 -4px 18px rgba(0, 0, 0, .75));
+  transition: transform .08s linear; }
+
+/* LAB-TYRE v1: tyre temperature / warm-up readout (click to pre-heat).
+   Shows temperature, state, and the grip that the physics actually uses. */
+.ttyre {
+  position: absolute; left: 50%; bottom: 98px; transform: translateX(-50%);
+  z-index: 19; display: flex; align-items: center; gap: 10px;
+  padding: 5px 11px; border-radius: 9px;
+  border: 1px solid rgba(216, 169, 110, .24);
+  background: rgba(6, 10, 15, .74);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: .94; cursor: pointer; pointer-events: auto;
+  transition: opacity .25s ease, border-color .25s ease, background-color .25s ease;
+}
+.ttyre:hover { border-color: rgba(216, 169, 110, .5); background: rgba(14, 20, 27, .82); }
+.ty-lab {
+  font-family: var(--mono); font-size: 8px; letter-spacing: .2em;
+  color: #8ba1b3; white-space: nowrap;
+}
+.ty-track {
+  position: relative; width: 168px; height: 6px; border-radius: 3px; overflow: hidden;
+  background: rgba(200, 225, 245, .10);
+  box-shadow: inset 0 0 0 1px rgba(160, 200, 230, .10);
+}
+.ty-track > i {
+  display: block; height: 100%; width: 5%;
+  background: linear-gradient(90deg, #5aa9d6, #8fd3a8 56%, #e8b06a 78%, #e2553c);
+  transition: width .3s linear;
+}
+/* working window 88..112 C on a 20..170 C scale */
+.ty-opt {
+  position: absolute; left: 45.3%; width: 16%; top: 0; bottom: 0;
+  border-left: 1px solid rgba(230, 240, 250, .5);
+  border-right: 1px solid rgba(230, 240, 250, .5);
+  background: rgba(143, 211, 168, .14); pointer-events: none;
+}
+.ttyre em {
+  font-family: var(--mono); font-style: normal; font-size: 10px;
+  color: #e6f2fb; min-width: 38px; text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ttyre u {
+  font-family: var(--mono); text-decoration: none; font-size: 8.5px;
+  color: #8ba1b3; min-width: 112px; white-space: nowrap;
+}
+.ttyre.cold { border-color: rgba(90, 169, 214, .38); }
+.ttyre.cold u { color: #7ec0e6; }
+.ttyre.hot { border-color: rgba(226, 85, 60, .6); background: rgba(38, 12, 9, .78); }
+.ttyre.hot u { color: #ff9d84; }
+body:not(.tracking) .ttyre { display: none; }
+[data-act="layout"].on {
+  color: #f0d3a8; border-color: rgba(216, 169, 110, .42);
+  background: rgba(216, 169, 110, .10);
+}
+
+/* 14 car chips stay on ONE tidy scrollable row inside the dock container. */
+#carpick, #tcars { flex-wrap: nowrap; }
+#carpick .chip { padding: 4px 8px; font-size: 9.5px; }
+#tcars { gap: 3px; }
+#tcars .chip { padding: 4px 6px; font-size: 9.5px; gap: 0; }
+#tcars .chip i { display: none; }
+/* Detail panel isolate-part toggle button */
+.dt-actions { display: flex; gap: 6px; padding: 10px 16px 2px; }
+.dt-act {
+  flex: 1; appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 6px 10px; border-radius: 6px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .04em;
+  border: 1px solid rgba(150, 195, 225, .20); background: rgba(255, 255, 255, .03);
+  color: #a9c4d6; cursor: pointer; transition: all .18s ease;
+}
+.dt-act:hover { color: #eef8ff; border-color: rgba(216, 169, 110, .48); background: rgba(216, 169, 110, .09); }
+.dt-act.on { color: #180f06; border-color: transparent; background: linear-gradient(180deg, #f2d8b0, #d8a96e); font-weight: 500; }
+/* Minimal HUD mode in track view (toggle with H key) */
+body.tracking.hud-min .tdock { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(16px); }
+body.tracking.hud-min .ttyre { bottom: 20px; }
+body.tracking.hud-min .cp-wheel { bottom: 10px; }
+
+/* ===== LAB-WORLD v1 · weather / damage HUD ============================== */
+/* Veil and flash sit at the very front of .tui, so every other HUD element
+   (which comes later in DOM order) paints above them. Both are non-interactive. */
+#wxVeil, #wxFlash { position: absolute; inset: 0; pointer-events: none; }
+#wxVeil {
+  /* JS writes opacity every render frame from the first-order weather lag;
+     a CSS transition would fight that and never settle. */
+  z-index: 0; opacity: 0;
+  background:
+    linear-gradient(180deg, rgba(36,52,70,.42), rgba(18,28,40,.16) 55%, rgba(8,14,22,.44)),
+    repeating-linear-gradient(102deg, rgba(200,224,244,.055) 0 1px, transparent 1px 9px);
+}
+#wxFlash {
+  z-index: 1; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(90% 70% at 50% 50%,
+    rgba(255,214,160,0) 35%, rgba(255,150,80,.58) 100%);
+}
+.tworld {
+  position: absolute; left: 22px; top: 78px; width: 214px;
+  z-index: 5; display: flex; flex-direction: column; gap: 7px;
+}
+body:not(.tracking) .tworld { display: none; }
+.twx, .tdmg {
+  pointer-events: none;
+  padding: 8px 10px 9px; border-radius: 9px;
+  border: 1px solid rgba(150,195,225,.18);
+  /* Near-opaque: the pit-stand panels behind this corner are light beige,
+     and .70 alpha made the small mono text unreadable in the clear shot. */
+  background: rgba(6,10,15,.88);
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+.twx { border-color: rgba(120,180,220,.24); }
+.tworld[data-preset="rain"] .twx,
+.tworld[data-preset="storm"] .twx { border-color: rgba(90,160,215,.46); }
+.tworld[data-preset="storm"] .tw-head b { color: #9fd0f5; }
+.tw-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
+.tw-lab { font-family: var(--mono); font-size: 8px; letter-spacing: .22em; color: #7d9cb5; }
+.tw-head b { font-family: var(--mono); font-size: 10px; color: #cfe6f7; letter-spacing: .08em; }
+.tw-line { display: flex; justify-content: space-between; gap: 8px; margin-top: 3px; }
+.tw-line span { font-size: 9px; color: #8298a9; white-space: nowrap; }
+.tw-line em {
+  font-family: var(--mono); font-style: normal; font-size: 9px;
+  color: #dbe9f5; text-align: right; font-variant-numeric: tabular-nums;
+}
+.tw-foot { margin-top: 7px; font-family: var(--mono); font-size: 8.5px;
+  color: #8fb6d4; letter-spacing: .04em; }
+.tdmg { pointer-events: auto; cursor: pointer; }
+.tdmg:hover { border-color: rgba(216,169,110,.5); }
+.dm-track {
+  position: relative; height: 5px; border-radius: 3px; overflow: hidden;
+  background: rgba(200,225,245,.10);
+  box-shadow: inset 0 0 0 1px rgba(160,200,230,.10);
+}
+.dm-track > i {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, #8fd3a8, #e8b06a 55%, #e2553c);
+  transition: width .25s linear;
+}
+.tdmg.warn { border-color: rgba(232,176,106,.48); }
+.tdmg.warn .tw-foot { color: #e8b06a; }
+.tdmg.bad { border-color: rgba(226,85,60,.62); background: rgba(34,10,8,.78); }
+.tdmg.bad .tw-foot { color: #ff9d84; }
+[data-act="weather"].on {
+  color: #a9d8f2; border-color: rgba(120,190,230,.46);
+  background: rgba(90,160,210,.12);
+}
+/* Compact track dock chips so all 13 row-1 controls fit cleanly between gauge and telemetry panel. */
+@media (min-width: 1181px) {
+  .tdock .drow:first-child .chip { padding: 4px 7px; font-size: 9.5px; gap: 4px; }
+  .tdock .drow:last-child .chip { padding: 4px 6px; font-size: 9.5px; gap: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

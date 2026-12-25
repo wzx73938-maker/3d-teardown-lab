@@ -1,0 +1,14 @@
+{
+  "name": "3d-teardown-lab",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Offline-ready interactive 3D teardown workbench & circuit simulator featuring 14 hypercars, Maybach S680, and QX-450 quadcopter.",
+  "scripts": {
+    "start": "node app/server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "author": "wzx20060910 <wzx73938@gmail.com>",
+  "license": "MIT"
+}

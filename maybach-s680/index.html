@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07080a" />
+<title>MAYBACH S 680 · 整车三维拆解工作台</title>
+<link rel="stylesheet" href="styles.css" />
+  <script src="../app/smooth.js"></script>
+  <link rel="stylesheet" href="../app/smooth.css" />
+  <!-- LAB-SMOOTH-INJECT -->
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="vignette"></div>
+
+  <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <g fill="none" stroke="currentColor" stroke-width="1.1">
+            <circle cx="22" cy="22" r="15.5" opacity=".34" stroke-dasharray="2 4" />
+            <path d="M22 8.5v27" opacity=".55" />
+            <path d="M13.5 15.5v8M30.5 15.5v8" opacity=".85" />
+            <path d="M13.5 23.5h17" opacity=".35" />
+          </g>
+          <g fill="currentColor">
+            <circle cx="22" cy="22" r="2.4" />
+          </g>
+        </svg>
+      </div>
+      <div class="btext">
+        <h1>MAYBACH S 680 <span>TEARDOWN</span></h1>
+        <p>梅赛德斯-迈巴赫 S680 · 整车三维拆解工作台</p>
+      </div>
+    </div>
+
+    <div class="topstat">
+      <div class="stat"><span>轴距</span><b>3396</b><em>mm</em></div>
+      <div class="stat"><span>整备</span><b>2.35</b><em>t</em></div>
+      <div class="stat"><span>功率</span><b>450</b><em>kW</em></div>
+      <div class="stat hide-sm"><span>扭矩</span><b>900</b><em>N·m</em></div>
+      <div class="stat hide-sm"><span>排量</span><b>6.0</b><em>L V12</em></div>
+      <div class="live"><i></i>LIVE</div>
+    </div>
+  </header>
+
+  <aside class="modules" id="modules">
+    <div class="phead">
+      <span>系统与总成</span>
+      <span class="count">10 ASSEMBLIES</span>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="pfoot">
+      <span>点击选择 · <kbd>1</kbd>–<kbd>0</kbd> 快捷切换</span>
+    </div>
+  </aside>
+
+  <aside class="detail" id="detail"></aside>
+
+  <div class="dock">
+    <div class="explode">
+      <div class="rlabel"><span>拆解深度</span><b id="expOut">0%</b></div>
+      <div class="rrow">
+        <button class="step" id="expDown" aria-label="减少拆解">−</button>
+        <input id="explode" type="range" min="0" max="100" value="0" aria-label="拆解深度" />
+        <button class="step" id="expUp" aria-label="增加拆解">+</button>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="chips">
+      <button class="chip on" data-act="rotate"><i></i>自动旋转</button>
+      <button class="chip on" data-act="labels"><i></i>部件标注</button>
+      <button class="chip on" data-act="grid"><i></i>地面网格</button>
+    </div>
+    <div class="sep"></div>
+    <div class="chips">
+      <button class="chip accent" data-act="engine"><i></i>发动机点火</button>
+      <button class="chip" data-act="reset">复位视角</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <span>左键拖拽旋转</span><span>滚轮缩放</span><span>右键平移</span><span>双击聚焦</span><span><b>E</b> 拆解</span>
+  </div>
+
+  <div class="hud">
+    <div id="hudA">AZ 000° · EL 000°</div>
+    <div id="hudB">R 8.60 m · 60 FPS</div>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="lring"></div>
+    <div class="ltx">正在装配整车数字样机<em>MAYBACH S 680 / 10 ASSEMBLIES</em></div>
+  </div>
+
+  <noscript><div class="noscript">此页面需要启用 JavaScript。</div></noscript>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/hdri.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

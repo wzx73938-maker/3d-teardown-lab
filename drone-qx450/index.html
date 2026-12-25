@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#05080c" />
+<title>QX-450 · 四旋翼无人机三维拆解工作台</title>
+<link rel="stylesheet" href="styles.css" />
+  <script src="../app/smooth.js"></script>
+  <link rel="stylesheet" href="../app/smooth.css" />
+  <!-- LAB-SMOOTH-INJECT -->
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="vignette"></div>
+
+  <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <g fill="none" stroke="currentColor" stroke-width="1.1">
+            <circle cx="22" cy="22" r="16" stroke-dasharray="2 4" opacity=".34" />
+            <path d="M22 6v9.5M22 28.5V38M6 22h9.5M28.5 22H38" opacity=".65" />
+            <circle cx="22" cy="22" r="2.6" opacity=".9" />
+          </g>
+          <g fill="currentColor">
+            <circle cx="10" cy="10" r="3" /><circle cx="34" cy="10" r="3" />
+            <circle cx="10" cy="34" r="3" /><circle cx="34" cy="34" r="3" />
+          </g>
+        </svg>
+      </div>
+      <div class="btext">
+        <h1>QX-450 <span>EXPLODED VIEW</span></h1>
+        <p>四旋翼无人机 · 三维拆解工作台</p>
+      </div>
+    </div>
+
+    <div class="topstat">
+      <div class="stat"><span>轴距</span><b>450</b><em>mm</em></div>
+      <div class="stat"><span>起飞重量</span><b>1.29</b><em>kg</em></div>
+      <div class="stat"><span>推重比</span><b>4.4</b><em>:1</em></div>
+      <div class="stat hide-sm"><span>模块</span><b>10</b><em>/ 10</em></div>
+      <div class="live"><i></i>LIVE</div>
+    </div>
+  </header>
+
+  <aside class="modules" id="modules">
+    <div class="phead">
+      <span>模块清单</span>
+      <span class="count">10 MODULES</span>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="pfoot">
+      <span>点击选择 · <kbd>1</kbd>–<kbd>0</kbd> 快捷切换</span>
+    </div>
+  </aside>
+
+  <aside class="detail" id="detail"></aside>
+
+  <div class="dock">
+    <div class="explode">
+      <div class="rlabel"><span>拆解深度</span><b id="expOut">0%</b></div>
+      <div class="rrow">
+        <button class="step" id="expDown" aria-label="减少拆解">−</button>
+        <input id="explode" type="range" min="0" max="100" value="0" aria-label="拆解深度" />
+        <button class="step" id="expUp" aria-label="增加拆解">+</button>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="chips">
+      <button class="chip on" data-act="rotate"><i></i>自动旋转</button>
+      <button class="chip on" data-act="labels"><i></i>部件标注</button>
+      <button class="chip on" data-act="grid"><i></i>地面网格</button>
+    </div>
+    <div class="sep"></div>
+    <div class="chips">
+      <button class="chip accent" data-act="motor"><i></i>电机自检</button>
+      <button class="chip" data-act="reset">复位视角</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    <span>左键拖拽旋转</span><span>滚轮缩放</span><span>右键平移</span><span>双击聚焦</span><span><b>E</b> 拆解</span>
+  </div>
+
+  <div class="hud">
+    <div id="hudA">AZ 000° · EL 000°</div>
+    <div id="hudB">R 1.42 m · 60 FPS</div>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="lring"></div>
+    <div class="ltx">正在构建数字样机<em>QX-450 / 10 MODULES</em></div>
+  </div>
+
+  <noscript><div class="noscript">此页面需要启用 JavaScript。</div></noscript>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

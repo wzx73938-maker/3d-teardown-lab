@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>3D 拆解实验室</title>
+<link rel="icon" href="icon.ico" />
+<link rel="stylesheet" href="shell.css" />
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="20" cy="20" r="14" stroke-dasharray="2 4" opacity=".4" />
+          <path d="M20 5v30M5 20h30" opacity=".35" />
+          <path d="M12 12l16 16M28 12L12 28" opacity=".18" />
+          <circle cx="20" cy="20" r="6.5" opacity=".9" />
+        </g>
+        <circle cx="20" cy="20" r="2.6" fill="currentColor" />
+      </svg>
+      <div class="bt"><b>3D 拆解实验室</b><span>TEARDOWN LAB · OFFLINE</span></div>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="实验室"></nav>
+
+    <div class="tools">
+      <button class="tb" id="btnHelp" title="快捷键与操作指南 (?)">快捷键</button>
+      <button class="tb" id="btnReload" title="重载当前场景">重载</button>
+      <button class="tb" id="btnFree" title="释放未使用场景占用的显存">释放内存</button>
+      <button class="tb" id="btnFull" title="全屏 / 退出全屏">全屏</button>
+      <button class="tb danger" id="btnQuit" title="退出并关闭后台服务">退出</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="boot" id="boot">
+      <div class="bring"></div>
+      <div class="btx">正在启动工作台<em>LOADING DIGITAL MOCK-UP</em></div>
+    </div>
+  </main>
+
+  <footer class="status">
+    <i class="led" id="led"></i>
+    <span id="statusText">就绪</span>
+    <span class="sep"></span>
+    <span class="tip">Alt + 1 / 2 / 3 切换实验室 · 按 ? 查看完整快捷键 · 后台场景自动暂停渲染</span>
+    <span class="ver" id="ver">v1.1</span>
+  </footer>
+
+  <div class="help-mask" id="helpMask" aria-hidden="true">
+    <div class="help-card" role="dialog" aria-modal="true" aria-label="快捷键与操作指南">
+      <div class="help-hd">
+        <b>快捷键与操作指南</b>
+        <button class="help-x" id="helpClose" aria-label="关闭">×</button>
+      </div>
+      <div class="help-grid">
+        <section>
+          <h3>拆解台模式</h3>
+          <div><span class="keys"><kbd>左键拖拽</kbd></span><span>旋转视角（带惯性）</span></div>
+          <div><span class="keys"><kbd>右键拖拽</kbd></span><span>平移焦点</span></div>
+          <div><span class="keys"><kbd>滚轮</kbd></span><span>阻尼缩放</span></div>
+          <div><span class="keys"><kbd>双击部件</kbd></span><span>聚焦到总成</span></div>
+          <div><span class="keys"><kbd>E</kbd></span><span>展开 / 收拢拆解</span></div>
+          <div><span class="keys"><kbd>1</kbd>–<kbd>0</kbd></span><span>快捷选择总成</span></div>
+          <div><span class="keys"><kbd>O</kbd></span><span>单独查看 / 退出隔离</span></div>
+          <div><span class="keys"><kbd>I</kbd></span><span>发动机点火声浪与抖动</span></div>
+          <div><span class="keys"><kbd>A</kbd> / <kbd>L</kbd> / <kbd>G</kbd></span><span>自动旋转 / 标注 / 网格</span></div>
+          <div><span class="keys"><kbd>R</kbd> / <kbd>Esc</kbd></span><span>复位视角 / 取消选中</span></div>
+        </section>
+        <section>
+          <h3>赛道驾驶模式</h3>
+          <div><span class="keys"><kbd>T</kbd></span><span>进入赛道模式</span></div>
+          <div><span class="keys"><kbd>W A S D</kbd> / <kbd>方向键</kbd></span><span>接管驾驶（油门/转向/刹车）</span></div>
+          <div><span class="keys"><kbd>R</kbd></span><span>交还自动驾驶</span></div>
+          <div><span class="keys"><kbd>C</kbd></span><span>循环切换 5 种机位（含座舱）</span></div>
+          <div><span class="keys"><kbd>D</kbd></span><span>开关自动导播电影模式</span></div>
+          <div><span class="keys"><kbd>B</kbd></span><span>切换天气（晴/雨/风/暴/动态）</span></div>
+          <div><span class="keys"><kbd>M</kbd></span><span>开关引擎声浪</span></div>
+          <div><span class="keys"><kbd>H</kbd></span><span>精简 / 展开底部控制栏</span></div>
+          <div><span class="keys"><kbd>Space</kbd></span><span>暂停 / 继续物理仿真</span></div>
+          <div><span class="keys"><kbd>Q</kbd> / <kbd>Esc</kbd></span><span>返回拆解台</span></div>
+        </section>
+      </div>
+      <div class="help-ft">实验室切换：<kbd>Alt</kbd>+<kbd>1</kbd> 14台超跑 · <kbd>Alt</kbd>+<kbd>2</kbd> 迈巴赫 S680 · <kbd>Alt</kbd>+<kbd>3</kbd> 无人机 QX-450</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Local runtime, backups, and raw asset staging
+app/.backup/
+app/.backup-v3/
+app/.backup-v4/
+app/.runtime/
+_assets/
+_build/
+ferrari-f458/_build/
+**/__pycache__/
+*.pyc
+*.bak
+*.bak*
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#07080a" />
+<title>FERRARI 458 SPIDER · 整车三维拆解工作台</title>
+<link rel="stylesheet" href="styles.css" />
+  <script src="../app/smooth.js"></script>
+  <link rel="stylesheet" href="../app/smooth.css" />
+  <!-- LAB-SMOOTH-INJECT -->
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="vignette"></div>
+
+  <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <g fill="none" stroke="currentColor" stroke-width="1.1">
+            <circle cx="22" cy="22" r="15.5" opacity=".34" stroke-dasharray="2 4" />
+            <path d="M22 8.5v27" opacity=".55" />
+            <path d="M13.5 15.5v8M30.5 15.5v8" opacity=".85" />
+            <path d="M13.5 23.5h17" opacity=".35" />
+          </g>
+          <g fill="currentColor">
+            <circle cx="22" cy="22" r="2.4" />
+          </g>
+        </svg>
+      </div>
+      <div class="btext">
+        <h1><span id="bTitle">FERRARI 458 SPIDER</span> <span id="bTag">TEARDOWN</span></h1>
+        <p id="bSub">法拉利 458 Spider · 4.5 L V8 · 折叠硬顶敞篷</p>
+      </div>
+    </div>
+
+    <div class="modebar" id="modebar" role="tablist" aria-label="展示模式">
+      <button class="mbtn on" data-mode="studio" role="tab" aria-selected="true">拆解台</button>
+      <button class="mbtn" data-mode="track" role="tab" aria-selected="false">赛道</button>
+    </div>
+
+    <div class="topstat">
+      <div class="stat"><span>轴距</span><b id="sWb">2650</b><em>mm</em></div>
+      <div class="stat"><span>干重</span><b id="sMass">1.43</b><em>t</em></div>
+      <div class="stat"><span>功率</span><b id="sPow">419</b><em>kW</em></div>
+      <div class="stat hide-sm"><span>扭矩</span><b id="sTq">540</b><em>N·m</em></div>
+      <div class="stat hide-sm"><span id="sDisLab">引擎</span><b id="sDis">4.5</b><em id="sDisU">L V8</em></div>
+      <div class="live"><i></i>LIVE</div>
+    </div>
+  </header>
+
+  <aside class="modules" id="modules">
+    <div class="phead">
+      <span>系统与总成</span>
+      <span class="count" id="pcount">10 ASSEMBLIES</span>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="pfoot">
+      <span id="pfoot">点击选择 · <kbd>1</kbd>–<kbd>0</kbd> 快捷切换</span>
+    </div>
+  </aside>
+
+  <aside class="detail" id="detail"></aside>
+
+  <div class="dock">
+    <div class="carpick" id="carpick" role="tablist" aria-label="选择车型">
+      <button class="chip on" data-car="ferrari"><i></i>458</button>
+      <button class="chip" data-car="chiron"><i></i>Chiron</button>
+      <button class="chip" data-car="valkyrie"><i></i>Valkyrie</button>
+      <button class="chip" data-car="p1"><i></i>P1</button>
+      <button class="chip" data-car="jesko"><i></i>Jesko</button>
+      <button class="chip" data-car="bolide"><i></i>Bolide</button>
+      <button class="chip" data-car="chiron_ss"><i></i>SS 300+</button>
+      <button class="chip" data-car="laferrari"><i></i>LaFerrari</button>
+      <button class="chip" data-car="senna"><i></i>Senna</button>
+      <button class="chip" data-car="revuelto"><i></i>Revuelto</button>
+      <button class="chip" data-car="tourbillon"><i></i>Tourbillon</button>
+      <button class="chip" data-car="valhalla"><i></i>Valhalla</button>
+      <button class="chip" data-car="mc12"><i></i>MC12</button>
+      <button class="chip" data-car="huayra_r"><i></i>Huayra R</button>
+    </div>
+    <div class="dock-ctrl">
+      <div class="explode">
+        <div class="rlabel"><span>拆解深度</span><b id="expOut">0%</b></div>
+        <div class="rrow">
+          <button class="step" id="expDown" aria-label="减少拆解">−</button>
+          <input id="explode" type="range" min="0" max="100" value="0" aria-label="拆解深度" />
+          <button class="step" id="expUp" aria-label="增加拆解">+</button>
+        </div>
+      </div>
+      <div class="sep"></div>
+      <div class="chips">
+        <button class="chip on" data-act="rotate"><i></i>自动旋转</button>
+        <button class="chip on" data-act="labels"><i></i>部件标注</button>
+        <button class="chip on" data-act="grid"><i></i>地面网格</button>
+      </div>
+      <div class="sep"></div>
+      <div class="chips views" role="group" aria-label="快捷视角">
+        <button class="chip vbtn" data-view="iso" title="默认 3/4 视角">3/4</button>
+        <button class="chip vbtn" data-view="front" title="正前视角">正</button>
+        <button class="chip vbtn" data-view="side" title="正侧视角">侧</button>
+        <button class="chip vbtn" data-view="rear" title="车尾视角">尾</button>
+        <button class="chip vbtn" data-view="top" title="俯视视角">顶</button>
+      </div>
+      <div class="sep"></div>
+      <div class="chips">
+        <button class="chip accent" data-act="engine"><i></i>发动机点火</button>
+        <button class="chip" data-act="reset">复位视角</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">
+    <span>左键拖拽旋转</span><span>滚轮缩放</span><span>右键平移</span><span>双击聚焦</span><span><b>E</b> 拆解</span><span><b>O</b> 单独查看</span><span><b>T</b> 赛道</span>
+  </div>
+
+  <!-- ============ 赛道模式：遥测 ============ -->
+  <canvas class="tspeed" id="tLines"></canvas>
+  <div class="tui" id="tui" aria-hidden="true">
+    <div id="wxVeil" aria-hidden="true"></div>
+    <div id="wxFlash" aria-hidden="true"></div>
+    <div class="tworld" id="tworld" data-preset="clear">
+      <div class="twx" id="twx">
+        <div class="tw-head"><span class="tw-lab">WORLD</span><b id="wxPreset">CLEAR</b></div>
+        <div class="tw-line"><span>风</span><em id="wxWind">— 0 m/s · 侧风 0</em></div>
+        <div class="tw-line"><span>雨 / 气温</span><em id="wxRain">0% · 28°C</em></div>
+        <div class="tw-line"><span>路面</span><em id="wxSurface">柏油</em></div>
+        <div class="tw-foot" id="wxGrip">路面抓地 100%</div>
+        <div class="tw-foot" id="wxVeq">可达极速 —</div>
+      </div>
+    </div>
+    <div class="cockpit" id="cockpit" aria-hidden="true">
+      <div class="cp-vig"></div>
+      <div class="cp-pillar cp-l"></div>
+      <div class="cp-pillar cp-r"></div>
+      <div class="cp-roof"></div>
+      <div class="cp-dash"></div>
+      <svg class="cp-wheel" viewBox="0 0 260 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="cpRim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a343f"/>
+            <stop offset=".5" stop-color="#141a21"/>
+            <stop offset="1" stop-color="#0b0f14"/>
+          </linearGradient>
+          <linearGradient id="cpSpoke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5e7285"/>
+            <stop offset=".5" stop-color="#28333e"/>
+            <stop offset="1" stop-color="#141b22"/>
+          </linearGradient>
+        </defs>
+        <!-- Flat-bottom racing wheel rim -->
+        <path d="M58 192 A96 96 0 1 1 202 192 L182 204 L78 204 Z" fill="none" stroke="url(#cpRim)" stroke-width="17" stroke-linejoin="round"/>
+        <path d="M58 192 A96 96 0 1 1 202 192 L182 204 L78 204 Z" fill="none" stroke="rgba(180,210,235,.18)" stroke-width="1.2" stroke-linejoin="round"/>
+        <!-- 12 o'clock center marker -->
+        <path d="M124 22 h12 v14 h-12 z" rx="2" fill="#e85a3c"/>
+        <!-- Shift LEDs on top arc -->
+        <g class="cp-leds">
+          <circle cx="104" cy="30" r="2.2" fill="#4cd98c" opacity=".55"/>
+          <circle cx="114" cy="27" r="2.2" fill="#4cd98c" opacity=".65"/>
+          <circle cx="146" cy="27" r="2.2" fill="#e8b25f" opacity=".65"/>
+          <circle cx="156" cy="30" r="2.2" fill="#e85a3c" opacity=".65"/>
+        </g>
+        <!-- Spokes & paddles -->
+        <path d="M40 120 L102 114 L102 132 L46 138 Z" fill="url(#cpSpoke)"/>
+        <path d="M220 120 L158 114 L158 132 L214 138 Z" fill="url(#cpSpoke)"/>
+        <path d="M116 144 L144 144 L154 200 L106 200 Z" fill="url(#cpSpoke)"/>
+        <!-- Center carbon hub -->
+        <rect x="96" y="96" width="68" height="52" rx="14" fill="#121820" stroke="rgba(216,169,110,.38)" stroke-width="1.4"/>
+        <circle cx="130" cy="122" r="11" fill="#1d2630" stroke="#d8a96e" stroke-width="1.5"/>
+        <circle cx="130" cy="122" r="4" fill="#d8a96e"/>
+      </svg>
+    </div>
+    <div class="tcorner">
+      <span class="tk" id="tCirc">CIRCUIT · 5.93 km</span>
+      <b id="tCorner">主直道</b>
+      <em id="tSector">SECTOR 1 · 0 m</em>
+    </div>
+
+    <div class="tgauge">
+      <svg viewBox="0 0 240 240" class="gg-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="gArc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#a8804a" />
+            <stop offset=".55" stop-color="#d8a96e" />
+            <stop offset="1" stop-color="#ff8a55" />
+          </linearGradient>
+        </defs>
+        <g id="tTicks" class="gg-ticks"></g>
+        <path d="M40.3 166 A92 92 0 1 1 199.7 166" class="arc-bg" />
+        <path d="M40.3 166 A92 92 0 1 1 199.7 166" class="arc-red" />
+        <path d="M40.3 166 A92 92 0 1 1 199.7 166" class="arc-fill" id="tArc" />
+        <g id="tNeedle"><line x1="120" y1="34" x2="120" y2="54" /></g>
+      </svg>
+      <div class="gspd"><b id="tSpeed">0</b><span>km/h</span></div>
+      <div class="ggear"><span>GEAR</span><b id="tGear">1</b></div>
+      <div class="ggcap"><b id="tRpm">0.9</b><em>×1000 rpm</em></div>
+    </div>
+
+    <div class="tpedals">
+      <div class="pbar"><i id="tThr"></i><span>THR</span></div>
+      <div class="pbar brk"><i id="tBrk"></i><span>BRK</span></div>
+    </div>
+
+    <div class="ttyre cold" id="ttyre" title="点击 = 一键暖胎（模拟暖胎圈 / 预热胎）">
+      <span class="ty-lab">TYRE</span>
+      <div class="ty-track"><i id="tyFill"></i><b class="ty-opt"></b></div>
+      <em id="tyVal">28°C</em>
+      <u id="tyState">冷胎 · 抓地 88%</u>
+    </div>
+    <div class="tdrive" id="tDrive">
+      <b id="tMode">AUTO</b>
+      <i id="tHint">已接管 · W/↑ 油门 · S/↓ 刹车 · A D 转向 · R 交还自动驾驶</i>
+    </div>
+
+    <div class="tpanel">
+      <div class="gg">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" class="gg-ring" />
+          <circle cx="60" cy="60" r="50" class="gg-grip" id="tGripRing" />
+          <circle cx="60" cy="60" r="26" class="gg-ring soft" />
+          <line x1="9" y1="60" x2="111" y2="60" class="gg-axis" />
+          <line x1="60" y1="9" x2="60" y2="111" class="gg-axis" />
+          <circle cx="60" cy="60" r="4.6" class="gg-dot" id="tDot" />
+          <text x="60" y="13" class="gg-t">G</text>
+        </svg>
+      </div>
+      <div class="trows">
+        <div><span>LAP</span><b id="tLap">1</b></div>
+        <div><span>TIME</span><b id="tTime">0:00.00</b></div>
+        <div><span>BEST</span><b id="tBest">--:--.--</b></div>
+        <div><span>VMAX</span><b id="tVmax">0<i>km/h</i></b></div>
+        <div><span>GMAX</span><b id="tGmax">0.00<i>g</i></b></div>
+      </div>
+    </div>
+
+    <div class="tstrip">
+      <canvas id="tTrace" width="520" height="54"></canvas>
+      <span>SPEED TRACE · 24 s</span>
+    </div>
+
+    <div class="tmap" id="tmap" aria-hidden="true">
+      <canvas id="tMapCv" width="240" height="240"></canvas>
+      <span id="tMapLab">CIRCUIT MAP</span>
+    </div>
+
+    <div class="tresult" id="tResult" aria-live="polite">
+      <div class="rhead"><span id="tResTitle">LAP 1 COMPLETE</span><em id="tResFlag">NEW BEST</em></div>
+      <div class="rmain"><b id="tResTime">1:42.36</b><span id="tResDelta"></span></div>
+      <div class="rsec">
+        <div><span>S1</span><b id="tResS1">33.10</b><em id="tResD1"></em></div>
+        <div><span>S2</span><b id="tResS2">35.42</b><em id="tResD2"></em></div>
+        <div><span>S3</span><b id="tResS3">33.84</b><em id="tResD3"></em></div>
+      </div>
+      <div class="rfoot">
+        <span>VMAX <b id="tResVmax">283</b> km/h</span>
+        <span>GMAX <b id="tResGmax">1.42</b> g</span>
+        <span>BEST <b id="tResBest">1:42.36</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lb lbT"></div>
+  <div class="lb lbB"></div>
+  <div class="dip" id="dip"></div>
+  <div class="recdot" id="recdot"><i></i>REC · AUTO DIRECTOR</div>
+
+  <div class="tpad" id="tPad" aria-hidden="true">
+    <div class="tpcol tpL">
+      <button class="tp" data-drive="left">◀</button>
+      <button class="tp" data-drive="right">▶</button>
+    </div>
+    <div class="tpcol tpR">
+      <button class="tp thr" data-drive="thr">油门</button>
+      <button class="tp brk" data-drive="brk">刹车</button>
+    </div>
+  </div>
+
+  <div class="tdock" id="tdock">
+    <div class="drow">
+      <div class="cams">
+        <button class="chip on" data-cam="0"><i></i>追车</button>
+        <button class="chip" data-cam="1"><i></i>车头</button>
+        <button class="chip" data-cam="2"><i></i>环绕</button>
+        <button class="chip" data-cam="3"><i></i>电影</button>
+        <button class="chip" data-cam="4"><i></i>座舱</button>
+      </div>
+      <div class="sep"></div>
+      <button class="chip" data-act="speed"><i></i><span id="tScale">时间 1.0×</span></button>
+      <button class="chip" data-act="pause"><i></i><span id="tPause">暂停</span></button>
+      <button class="chip" data-act="dir"><i></i><span id="tDir">自动导播</span></button>
+      <button class="chip accent" data-act="startdrive"><i></i>开始驾驶</button>
+      <button class="chip" data-act="drive"><i></i><span id="tDriveBtn">接管驾驶</span></button>
+      <button class="chip" data-act="audio"><i></i><span id="tAudio">声浪 开</span></button>
+      <button class="chip" data-act="layout"><i></i><span id="tLayout">赛道 GP</span></button>
+      <button class="chip" data-act="weather"><i></i><span id="tWeather">天气 晴天</span></button>
+    </div>
+    <div class="drow">
+      <div class="cams" id="tcars">
+        <button class="chip on" data-car="ferrari"><i></i>458</button>
+        <button class="chip" data-car="chiron"><i></i>Chiron</button>
+        <button class="chip" data-car="valkyrie"><i></i>Valkyrie</button>
+        <button class="chip" data-car="p1"><i></i>P1</button>
+        <button class="chip" data-car="jesko"><i></i>Jesko</button>
+        <button class="chip" data-car="bolide"><i></i>Bolide</button>
+        <button class="chip" data-car="chiron_ss"><i></i>SS 300+</button>
+        <button class="chip" data-car="laferrari"><i></i>LaFerrari</button>
+        <button class="chip" data-car="senna"><i></i>Senna</button>
+        <button class="chip" data-car="revuelto"><i></i>Revuelto</button>
+        <button class="chip" data-car="tourbillon"><i></i>Tourbillon</button>
+        <button class="chip" data-car="valhalla"><i></i>Valhalla</button>
+        <button class="chip" data-car="mc12"><i></i>MC12</button>
+        <button class="chip" data-car="huayra_r"><i></i>Huayra R</button>
+      </div>
+      <div class="sep"></div>
+      <button class="chip accent" data-act="back">返回拆解台</button>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div id="hudA">AZ 000° · EL 000°</div>
+    <div id="hudB">R 8.60 m · 60 FPS</div>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="lring"></div>
+    <div class="ltx">正在装配整车数字样机<em>FERRARI 458 SPIDER / 10 ASSEMBLIES</em></div>
+  </div>
+
+  <noscript><div class="noscript">此页面需要启用 JavaScript。</div></noscript>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/hdri.js"></script>
+<script>
+window.__CAR_MODEL_URLS = {
+  ferrari: 'models/ferrari458.js',
+  chiron: 'models/chiron.js',
+  valkyrie: 'models/valkyrie.js',
+  p1: 'models/p1.js',
+  jesko: 'models/jesko.js',
+  bolide: 'models/bolide.js',
+  chiron_ss: 'models/chiron_ss.js',
+  laferrari: 'models/laferrari.js',
+  senna: 'models/senna.js',
+  revuelto: 'models/revuelto.js',
+  tourbillon: 'models/tourbillon.js',
+  valhalla: 'models/valhalla.js',
+  mc12: 'models/mc12.js',
+  huayra_r: 'models/huayra_r.js',
+};
+</script>
+<script src="models/ferrari458.js"></script>
+<script src="../app/world.js"></script>
+<script src="track.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
