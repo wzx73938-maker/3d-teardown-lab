@@ -65,7 +65,7 @@
 环境要求：[Node.js](https://nodejs.org/) 16+（无任何第三方依赖，无需 `npm install`）。
 
 ```bash
-git clone https://github.com/wzx20060910/3d-teardown-lab.git
+git clone https://github.com/WZX73938-maker/3d-teardown-lab.git
 cd 3d-teardown-lab
 npm start
 # 或直接运行：node app/server.js
@@ -149,6 +149,6 @@ npm start
 
 ## 归属与许可
 
-- 本项目集成与开发：**wzx20060910**（<wzx73938@gmail.com>）
+- 本项目集成与开发：**WZX73938-maker**（<wzx73938@gmail.com>）
 - 渲染引擎：内置 Three.js（MIT License）。
 - 代码许可证：[MIT License](LICENSE)（各车型品牌名称与外观设计商标归原权利人所有，本项目仅用于个人学习与非商业 3D 交互展示）。
